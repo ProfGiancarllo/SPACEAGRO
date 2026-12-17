@@ -14,7 +14,7 @@ interface Res {
 }
 interface Data { gerado_em: string; talhoes: Res[]; }
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-const RAW = 'https://raw.githubusercontent.com/ProfGiancarllo/myroca/main/public/data/saude-talhoes.json';
+const RAW = 'https://raw.githubusercontent.com/ProfGiancarllo/SPACEAGRO/main/public/data/saude-talhoes.json';
 const COLOR = { atencao: '#b45309', ok: '#2f6b4f', sem_dado: '#65756e' };
 
 /** Botão no mapa que mostra os alertas de saúde da lavoura (Landsat 8/9, NASA/USGS) calculados pela rotina scripts/saude_satelite.py. */

@@ -33,7 +33,12 @@ bbox = (min(b[0] for b in xs), min(b[1] for b in xs), max(b[2] for b in xs), max
 ini = HOJE - dt.timedelta(days=JANELA_DIAS)
 res = earthaccess.search_data(short_name="ECO_L4T_ESI", bounding_box=bbox, temporal=(str(ini), str(HOJE + dt.timedelta(days=1))))
 print(f"{len(res)} cenas ESI na área da fazenda entre {ini} e {HOJE}", flush=True)
-if not res: print("Nenhuma cena: mantendo o arquivo anterior."); sys.exit(1)
+def sem_novidade(motivo):
+    # Falta de imagem publicada pela NASA não é defeito: avisa no GitHub, mantém o arquivo anterior e termina sem erro (sem e-mail de falha).
+    print(f"::warning::{motivo} Mantendo o arquivo anterior.")
+    sys.exit(0)
+
+if not res: sem_novidade("Nenhuma cena do ECOSTRESS publicada para a área na janela de busca.")
 dias = sorted({data_local(g)[0] for g in res}, reverse=True)[:MAX_DATAS]
 res = [g for g in res if data_local(g)[0] in dias]
 print(f"Usando {len(res)} cenas em {len(dias)} dias: {', '.join(str(d) for d in sorted(dias))}", flush=True)
@@ -70,6 +75,7 @@ def estatistica(esi, cloud, poly):
     return {"esi": float(np.median(v)), "p10": float(np.percentile(v, 10)), "pct_valido": float(ok.sum() / dentro.sum()), "fraco": float((v < LIMITE_ESI).mean())}
 
 series = {t["id"]: [] for t in TALHOES}
+lidas = 0
 for i, g in enumerate(sorted(res, key=lambda x: data_local(x)[0]), 1):
     d, hora = data_local(g)
     try:
@@ -77,6 +83,7 @@ for i, g in enumerate(sorted(res, key=lambda x: data_local(x)[0]), 1):
     except Exception as e:
         print("  falhou o download:", str(e)[:150]); continue
     if not esi: continue
+    lidas += 1
     for t in TALHOES:
         try:
             s = estatistica(esi, cloud, polys[t["id"]])
@@ -114,7 +121,8 @@ for t in TALHOES:
     r["serie"] = [{"data": str(s["data"]), "esi": round(s["esi"], 3)} for s in ser]
     RES.append(r)
 
-if not any(r["nivel"] != "sem_dado" for r in RES): print("Nenhum talhão com imagem útil: mantendo o arquivo anterior."); sys.exit(1)
+if not lidas: print("Há cenas, mas nenhuma pôde ser baixada: verifique a conta Earthdata e o serviço da NASA."); sys.exit(1)
+if not any(r["nivel"] != "sem_dado" for r in RES): sem_novidade("Nenhum talhão com imagem útil nas cenas disponíveis.")
 os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
 json.dump({"gerado_em": str(HOJE), "fonte": "ECOSTRESS L4T ESI v002 (NASA/LP DAAC), 70 m", "limite_esi": LIMITE_ESI, "talhoes": RES}, open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("Gravado:", os.path.abspath(SAIDA), "|", sum(r["nivel"] == "atencao" for r in RES), "em atenção de", len(RES))

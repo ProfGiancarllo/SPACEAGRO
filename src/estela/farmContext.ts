@@ -28,7 +28,7 @@ const MAX_FIELDS_WITH_DATA = 30;
 /** Cada fonte tem este tempo para responder; a pergunta não espera mais que isso. */
 const SOURCE_TIMEOUT_MS = 12000;
 
-const RAW_BASE = 'https://raw.githubusercontent.com/ProfGiancarllo/myroca/main/public/data/';
+const RAW_BASE = 'https://raw.githubusercontent.com/ProfGiancarllo/SPACEAGRO/main/public/data/';
 
 const r1 = (x: number | null | undefined): number | null => (typeof x === 'number' && isFinite(x) ? Math.round(x * 10) / 10 : null);
 const r0 = (x: number | null | undefined): number | null => (typeof x === 'number' && isFinite(x) ? Math.round(x) : null);

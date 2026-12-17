@@ -15,11 +15,13 @@ interface Res {
 }
 interface Data { gerado_em: string; limite_esi?: number; talhoes: Res[]; }
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-const RAW = 'https://raw.githubusercontent.com/ProfGiancarllo/myroca/main/public/data/estresse-hidrico.json';
+const RAW = 'https://raw.githubusercontent.com/ProfGiancarllo/SPACEAGRO/main/public/data/estresse-hidrico.json';
 const COLOR = { atencao: '#b45309', ok: '#2f6b4f', sem_dado: '#65756e' };
 /** Data sempre explícita e sem ambiguidade: DD/MM/AAAA (pt/es) ou data por extenso curta (en). */
 const dmy = (iso: string) => getCurrentLanguage() === 'en' ? new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4);
 const RAIN_WARN_MM = 15;
+/** Idade da imagem contada a partir de hoje: o arquivo pode ficar dias sem atualizar quando a NASA não publica cenas. */
+const daysSince = (iso: string) => Math.max(0, Math.round((Date.parse(new Date().toLocaleDateString('en-CA') + 'T12:00:00Z') - Date.parse(iso + 'T12:00:00Z')) / 86400000));
 
 /** Botão no mapa com o estresse hídrico (ECOSTRESS/NASA). Sempre diz o dia exato da imagem e cruza com a chuva que veio depois (NASA POWER). */
 export class WaterStress {
@@ -123,17 +125,17 @@ export class WaterStress {
     const u = r.ultima_imagem;
     const rows: [string, string][] = [];
     if (u) {
-      rows.push([wt('imgDay'), `${dmy(u.data)}, ${u.hora_local}`], [wt('imgAge'), wt('ageVal', { n: u.dias_atras })], [wt('esi'), u.esi.toFixed(2)]);
+      rows.push([wt('imgDay'), `${dmy(u.data)}, ${u.hora_local}`], [wt('imgAge'), wt('ageVal', { n: daysSince(u.data) })], [wt('esi'), u.esi.toFixed(2)]);
       if (r.esi_anterior) rows.push([wt('esiPrev'), `${r.esi_anterior.esi.toFixed(2)} (${dmy(r.esi_anterior.data)})`]);
       if (r.zona_fraca_pct !== undefined) rows.push([wt('zona'), r.zona_fraca_pct.toFixed(0) + '%']);
       rows.push([wt('valid'), (u.pct_valido * 100).toFixed(0) + '%']);
     }
     const tr = rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
-    const banner = u ? `<p class="water-day"><strong>${esc(wt('banner', { d: dmy(u.data) }))}</strong> · ${esc(wt('ageVal', { n: u.dias_atras }))}</p>` : '';
+    const banner = u ? `<p class="water-day"><strong>${esc(wt('banner', { d: dmy(u.data) }))}</strong> · ${esc(wt('ageVal', { n: daysSince(u.data) }))}</p>` : '';
     const rainRow = u ? `<tr id="water-rain-row"><th>${esc(wt('rainAfter'))}</th><td>${esc(wt('rainLoading'))}</td></tr>` : '';
     this.modal.innerHTML = `<div class="mkp-card fire-card"><div class="mkp-head sat-head ${r.nivel}"><div><h2>${esc(name)}</h2><p>${esc(wt('title'))} · ${esc(this.levelName(r.nivel))}</p></div><button type="button" class="mkp-x" data-sa="close" aria-label="${esc(wt('close'))}">×</button></div><div class="mkp-body">
       ${banner}<div id="water-rain-warn"></div>
-      <ul>${r.alertas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+      <ul>${r.alertas.map((a) => `<li>${esc(u ? a.replace(/há \d+ dia\(s\)/, `há ${daysSince(u.data)} dia(s)`) : a)}</li>`).join('')}</ul>
       <table class="fire-tbl">${tr}${rainRow}</table>
       <h3>${esc(wt('whatT'))}</h3><p>${esc(wt('what'))}</p>
       <p class="fire-src">${esc(wt('src', { g: this.data?.gerado_em ?? '' }))}</p></div></div>`;
