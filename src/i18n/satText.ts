@@ -1,6 +1,8 @@
 import { getCurrentLanguage } from './index';
 type D = Record<string, string>;
 const pt: D = {
+  staleShort: "sem imagens novas da NASA",
+  staleMsg: "Sem imagens mais novas: a NASA ainda não publicou cenas novas sobre esta fazenda. Usamos a última imagem disponível, de {d} (há {n} dia(s)).",
   rain: 'Chuva em 14 dias (NASA POWER)', srcNasa: 'Chuva medida pela NASA POWER no período; use junto com o vigor.', dry: 'dias secos',
   btn: 'Saúde por satélite', btnOn: 'Ocultar satélite', loading: 'Lendo análise de satélite…',
   pillSome: 'Satélite NASA (Landsat): {n} talhão(ões) em atenção · imagem de {d}',
@@ -14,6 +16,8 @@ const pt: D = {
   src: 'Fonte: Landsat 8/9 Collection 2 Nível-2 (NASA/USGS) via Microsoft Planetary Computer. Análise gerada em {g}; verificada a cada 2 dias.',
 };
 const en: D = {
+  staleShort: "no newer NASA images",
+  staleMsg: "No newer images: NASA has not published new scenes over this farm yet. We are using the latest available image, from {d} ({n} day(s) ago).",
   rain: 'Rain in 14 days (NASA POWER)', srcNasa: 'Rain from NASA POWER over the period; read it together with vigor.', dry: 'dry days',
   btn: 'Satellite health', btnOn: 'Hide satellite', loading: 'Reading satellite analysis…',
   pillSome: 'NASA satellite (Landsat): {n} field(s) need attention · image of {d}',
@@ -27,6 +31,8 @@ const en: D = {
   src: 'Source: Landsat 8/9 Collection 2 Level-2 (NASA/USGS) via Microsoft Planetary Computer. Analysis generated on {g}; checked every 2 days.',
 };
 const es: D = {
+  staleShort: "sin imágenes nuevas de la NASA",
+  staleMsg: "Sin imágenes más nuevas: la NASA aún no publicó escenas nuevas sobre esta finca. Usamos la última imagen disponible, del {d} (hace {n} día(s)).",
   rain: 'Lluvia en 14 días (NASA POWER)', srcNasa: 'Lluvia de NASA POWER en el período; úsela junto con el vigor.', dry: 'días secos',
   btn: 'Salud por satélite', btnOn: 'Ocultar satélite', loading: 'Leyendo análisis de satélite…',
   pillSome: 'Satélite NASA (Landsat): {n} parcela(s) en atención · imagen del {d}',

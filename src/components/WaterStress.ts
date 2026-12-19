@@ -21,6 +21,7 @@ const COLOR = { atencao: '#b45309', ok: '#2f6b4f', sem_dado: '#65756e' };
 const dmy = (iso: string) => getCurrentLanguage() === 'en' ? new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4);
 const RAIN_WARN_MM = 15;
 /** Idade da imagem contada a partir de hoje: o arquivo pode ficar dias sem atualizar quando a NASA não publica cenas. */
+const STALE_DAYS = 14;
 const daysSince = (iso: string) => Math.max(0, Math.round((Date.parse(new Date().toLocaleDateString('en-CA') + 'T12:00:00Z') - Date.parse(iso + 'T12:00:00Z')) / 86400000));
 
 /** Botão no mapa com o estresse hídrico (ECOSTRESS/NASA). Sempre diz o dia exato da imagem e cruza com a chuva que veio depois (NASA POWER). */
@@ -109,7 +110,9 @@ export class WaterStress {
     }
     (map.getSource('water-attention') as GeoJSONSource).setData({ type: 'FeatureCollection', features: polys });
     const d = lastImg ? dmy(lastImg) : '—';
-    this.say(attention ? wt('pillSome', { n: attention, d }) : wt('pillNone', { d }), attention ? 'hot' : '');
+    const pill = attention ? wt('pillSome', { n: attention, d }) : wt('pillNone', { d });
+    const age = lastImg ? daysSince(lastImg) : 0;
+    this.say(age > STALE_DAYS ? `${pill} · ${wt('staleShort')}` : pill, attention ? 'hot' : '');
   }
 
   private levelName(n: string): string { return n === 'atencao' ? wt('lvAtencao') : n === 'ok' ? wt('lvOk') : wt('lvSem'); }
@@ -134,7 +137,7 @@ export class WaterStress {
     const banner = u ? `<p class="water-day"><strong>${esc(wt('banner', { d: dmy(u.data) }))}</strong> · ${esc(wt('ageVal', { n: daysSince(u.data) }))}</p>` : '';
     const rainRow = u ? `<tr id="water-rain-row"><th>${esc(wt('rainAfter'))}</th><td>${esc(wt('rainLoading'))}</td></tr>` : '';
     this.modal.innerHTML = `<div class="mkp-card fire-card"><div class="mkp-head sat-head ${r.nivel}"><div><h2>${esc(name)}</h2><p>${esc(wt('title'))} · ${esc(this.levelName(r.nivel))}</p></div><button type="button" class="mkp-x" data-sa="close" aria-label="${esc(wt('close'))}">×</button></div><div class="mkp-body">
-      ${banner}<div id="water-rain-warn"></div>
+      ${banner}${u && daysSince(u.data) > STALE_DAYS ? `<p class="water-stale" role="note">${esc(wt('staleMsg', { d: dmy(u.data), n: daysSince(u.data) }))}</p>` : ''}<div id="water-rain-warn"></div>
       <ul>${(getCurrentLanguage() === 'pt' ? r.alertas.map((a) => (u ? a.replace(/há \d+ dia\(s\)/, `há ${daysSince(u.data)} dia(s)`) : a)) : [this.levelName(r.nivel)]).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
       <table class="fire-tbl">${tr}${rainRow}</table>
       <h3>${esc(wt('whatT'))}</h3><p>${esc(wt('what'))}</p>

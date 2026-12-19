@@ -105,7 +105,9 @@ export class SatelliteHealth {
     }
     (map.getSource('sat-attention') as GeoJSONSource).setData({ type: 'FeatureCollection', features: attentionPolys });
     const d = lastImg ? new Date(lastImg + 'T12:00:00').toLocaleDateString() : '—';
-    this.say(attention ? st('pillSome', { n: attention, d }) : st('pillNone', { d }), attention ? 'hot' : '');
+    const pill = attention ? st('pillSome', { n: attention, d }) : st('pillNone', { d });
+    const age = lastImg ? Math.round((Date.now() - Date.parse(lastImg + 'T12:00:00')) / 86400000) : 0;
+    this.say(age > 14 ? `${pill} · ${st('staleShort')}` : pill, attention ? 'hot' : '');
   }
 
   private levelName(n: string): string { return n === 'atencao' ? st('lvAtencao') : n === 'ok' ? st('lvOk') : st('lvSem'); }
@@ -129,6 +131,7 @@ export class SatelliteHealth {
     if (r.fase_informada) rows.push([st('fase'), r.fase_informada]);
     const tr = rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
     this.modal.innerHTML = `<div class="mkp-card fire-card"><div class="mkp-head sat-head ${r.nivel}"><div><h2>${esc(name)}</h2><p>${esc(st('title'))} · ${esc(this.levelName(r.nivel))}</p></div><button type="button" class="mkp-x" data-sa="close" aria-label="${esc(st('close'))}">×</button></div><div class="mkp-body">
+      ${u && Math.round((Date.now() - Date.parse(u.data + 'T12:00:00')) / 86400000) > 14 ? `<p class="water-stale" role="note">${esc(st('staleMsg', { d: new Date(u.data + 'T12:00:00').toLocaleDateString(), n: Math.round((Date.now() - Date.parse(u.data + 'T12:00:00')) / 86400000) }))}</p>` : ''}
       <ul>${(getCurrentLanguage() === 'pt' ? r.alertas : [this.levelName(r.nivel)]).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
       <table class="fire-tbl">${tr}<tr id="sat-nasa-row"><th>${esc(st('rain'))}</th><td>…</td></tr></table>
       <h3>${esc(st('whatT'))}</h3><p>${esc(st('what'))}</p>

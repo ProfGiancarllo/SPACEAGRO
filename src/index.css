@@ -4439,3 +4439,5 @@ body.estela-docked.estela-min .estela-fab { display: flex !important; position: 
 .nx-bar i { display: block; height: 100%; background: #9fb3a8; }
 .nx-bar.best i { background: #245b43; }
 .nx-gain { font-weight: 700; color: #245b43; }
+
+.water-stale{margin:8px 0;padding:8px 10px;border-radius:8px;background:#fff7e0;border:1px solid #f0d48a;color:#6b4e00;font-size:.85rem;line-height:1.35}

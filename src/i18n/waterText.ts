@@ -1,6 +1,8 @@
 import { getCurrentLanguage } from './index';
 type D = Record<string, string>;
 const pt: D = {
+  staleShort: "sem imagens novas da NASA",
+  staleMsg: "Sem imagens mais novas: a NASA ainda não publicou cenas novas sobre esta fazenda. Usamos a última imagem disponível, de {d} (há {n} dia(s)).",
   btn: 'Estresse hídrico', btnOn: 'Ocultar estresse hídrico', loading: 'Lendo imagens do ECOSTRESS…',
   pillSome: 'ECOSTRESS (NASA): {n} talhão(ões) com sinal de falta d\'água · imagem mais recente de {d}',
   pillNone: 'ECOSTRESS (NASA): nenhum talhão com sinal de falta d\'água · imagem mais recente de {d}',
@@ -17,6 +19,8 @@ const pt: D = {
   src: 'Fonte: ECOSTRESS L4T ESI v002 (NASA/LP DAAC), 70 m. Análise gerada em {g}; os dados da NASA chegam com atraso de algumas semanas.',
 };
 const en: D = {
+  staleShort: "no newer NASA images",
+  staleMsg: "No newer images: NASA has not published new scenes over this farm yet. We are using the latest available image, from {d} ({n} day(s) ago).",
   btn: 'Water stress', btnOn: 'Hide water stress', loading: 'Reading ECOSTRESS images…',
   pillSome: 'ECOSTRESS (NASA): {n} field(s) with a water stress sign · latest image of {d}',
   pillNone: 'ECOSTRESS (NASA): no field with a water stress sign · latest image of {d}',
@@ -33,6 +37,8 @@ const en: D = {
   src: 'Source: ECOSTRESS L4T ESI v002 (NASA/LP DAAC), 70 m. Analysis generated on {g}; NASA data arrives with a delay of a few weeks.',
 };
 const es: D = {
+  staleShort: "sin imágenes nuevas de la NASA",
+  staleMsg: "Sin imágenes más nuevas: la NASA aún no publicó escenas nuevas sobre esta finca. Usamos la última imagen disponible, del {d} (hace {n} día(s)).",
   btn: 'Estrés hídrico', btnOn: 'Ocultar estrés hídrico', loading: 'Leyendo imágenes de ECOSTRESS…',
   pillSome: 'ECOSTRESS (NASA): {n} parcela(s) con señal de falta de agua · imagen más reciente del {d}',
   pillNone: 'ECOSTRESS (NASA): ninguna parcela con señal de falta de agua · imagen más reciente del {d}',
