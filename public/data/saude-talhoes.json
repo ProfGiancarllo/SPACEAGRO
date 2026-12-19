@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17",
+ "gerado_em": "2026-12-19",
  "fonte": "Landsat 8/9 Collection 2 Nível-2 (NASA/USGS) via Microsoft Planetary Computer",
  "aviso": "Alerta de triagem; não é diagnóstico. Curva esperada aproximada.",
  "talhoes": [
@@ -9,13 +9,14 @@
    "cultura": "soja",
    "plantio_informado": "2026-10-10",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI bem acima do esperado para a fase (0.58 contra 0.43). Confira se a data de plantio informada está certa."
+    "Última imagem útil há 45 dias (nuvens). Leitura desatualizada.",
+    "NDVI bem acima do esperado para a fase (0.58 contra 0.43). Confira se a data de plantio informada está certa.",
+    "NDVI 0.58 abaixo da mediana dos talhões parecidos (0.70)."
    ],
-   "nivel": "ok",
+   "nivel": "atencao",
    "ultima_imagem": {
     "data": "2026-11-04",
-    "dias_atras": 43,
+    "dias_atras": 45,
     "ndvi": 0.582,
     "ndmi": 0.011,
     "pct_valido": 1.0
@@ -24,7 +25,7 @@
    "fase_informada": "vegetativo",
    "ndvi_esperado": 0.427,
    "desvio_vs_esperado": 0.155,
-   "ndvi_mediana_pares": 0.62,
+   "ndvi_mediana_pares": 0.701,
    "zona_fraca_pct": 2.9,
    "serie": [
     {
@@ -55,22 +56,22 @@
    "cultura": "soja",
    "plantio_informado": "2026-09-20",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada."
+    "Sem sinal de problema nesta imagem."
    ],
    "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.623,
-    "ndmi": 0.054,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.782,
+    "ndmi": 0.348,
+    "pct_valido": 0.74
    },
-   "dap_na_imagem": 45,
-   "fase_informada": "floração (R1-R2)",
-   "ndvi_esperado": 0.72,
-   "desvio_vs_esperado": -0.097,
-   "ndvi_mediana_pares": 0.489,
-   "zona_fraca_pct": 2.0,
+   "dap_na_imagem": 85,
+   "fase_informada": "enchimento de grãos (R5)",
+   "ndvi_esperado": 0.84,
+   "desvio_vs_esperado": -0.058,
+   "ndvi_mediana_pares": 0.684,
+   "zona_fraca_pct": 2.8,
    "serie": [
     {
      "data": "2026-09-17",
@@ -91,6 +92,11 @@
      "data": "2026-11-04",
      "ndvi": 0.623,
      "ndmi": 0.054
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.782,
+     "ndmi": 0.348
     }
    ]
   },
@@ -100,23 +106,22 @@
    "cultura": "soja",
    "plantio_informado": "2026-10-12",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI bem acima do esperado para a fase (0.67 contra 0.40). Confira se a data de plantio informada está certa."
+    "Sem sinal de problema nesta imagem."
    ],
    "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.67,
-    "ndmi": 0.108,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.813,
+    "ndmi": 0.339,
+    "pct_valido": 0.8
    },
-   "dap_na_imagem": 23,
-   "fase_informada": "vegetativo",
-   "ndvi_esperado": 0.397,
-   "desvio_vs_esperado": 0.273,
-   "ndvi_mediana_pares": 0.582,
-   "zona_fraca_pct": 2.0,
+   "dap_na_imagem": 63,
+   "fase_informada": "floração (R1-R2)",
+   "ndvi_esperado": 0.843,
+   "desvio_vs_esperado": -0.03,
+   "ndvi_mediana_pares": 0.684,
+   "zona_fraca_pct": 3.3,
    "serie": [
     {
      "data": "2026-09-17",
@@ -137,6 +142,11 @@
      "data": "2026-11-04",
      "ndvi": 0.67,
      "ndmi": 0.108
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.813,
+     "ndmi": 0.339
     }
    ]
   },
@@ -146,22 +156,22 @@
    "cultura": "milho",
    "plantio_informado": "2026-07-12",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada."
+    "NDVI bem acima do esperado para a fase (0.82 contra 0.30). Confira se a data de plantio informada está certa."
    ],
    "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.606,
-    "ndmi": 0.023,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.823,
+    "ndmi": 0.371,
+    "pct_valido": 0.99
    },
-   "dap_na_imagem": 115,
-   "fase_informada": "enchimento de grãos",
-   "ndvi_esperado": 0.613,
-   "desvio_vs_esperado": -0.006,
+   "dap_na_imagem": 155,
+   "fase_informada": "maturação",
+   "ndvi_esperado": 0.3,
+   "desvio_vs_esperado": 0.523,
    "ndvi_mediana_pares": 0.466,
-   "zona_fraca_pct": 14.9,
+   "zona_fraca_pct": 5.1,
    "serie": [
     {
      "data": "2026-06-29",
@@ -222,6 +232,11 @@
      "data": "2026-11-04",
      "ndvi": 0.606,
      "ndmi": 0.023
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.823,
+     "ndmi": 0.371
     }
    ]
   },
@@ -231,23 +246,22 @@
    "cultura": "soja",
    "plantio_informado": "2026-10-05",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI bem acima do esperado para a fase (0.65 contra 0.50). Confira se a data de plantio informada está certa."
+    "Sem sinal de problema nesta imagem."
    ],
    "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.65,
-    "ndmi": 0.075,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.684,
+    "ndmi": 0.211,
+    "pct_valido": 0.95
    },
-   "dap_na_imagem": 30,
-   "fase_informada": "vegetativo",
-   "ndvi_esperado": 0.5,
-   "desvio_vs_esperado": 0.15,
-   "ndvi_mediana_pares": 0.6,
-   "zona_fraca_pct": 1.9,
+   "dap_na_imagem": 70,
+   "fase_informada": "floração (R1-R2)",
+   "ndvi_esperado": 0.85,
+   "desvio_vs_esperado": -0.166,
+   "ndvi_mediana_pares": 0.701,
+   "zona_fraca_pct": 0.0,
    "serie": [
     {
      "data": "2026-09-17",
@@ -268,6 +282,11 @@
      "data": "2026-11-04",
      "ndvi": 0.65,
      "ndmi": 0.075
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.684,
+     "ndmi": 0.211
     }
    ]
   },
@@ -277,12 +296,12 @@
    "cultura": "milho",
    "plantio_informado": "2026-10-02",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada."
+    "Última imagem útil há 45 dias (nuvens). Leitura desatualizada."
    ],
    "nivel": "ok",
    "ultima_imagem": {
     "data": "2026-11-04",
-    "dias_atras": 43,
+    "dias_atras": 45,
     "ndvi": 0.676,
     "ndmi": 0.112,
     "pct_valido": 1.0
@@ -291,7 +310,7 @@
    "fase_informada": "vegetativo",
    "ndvi_esperado": 0.545,
    "desvio_vs_esperado": 0.131,
-   "ndvi_mediana_pares": 0.699,
+   "ndvi_mediana_pares": 0.7,
    "zona_fraca_pct": 5.8,
    "serie": [
     {
@@ -322,14 +341,14 @@
    "cultura": "soja",
    "plantio_informado": "2026-10-18",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
+    "Última imagem útil há 45 dias (nuvens). Leitura desatualizada.",
     "NDVI bem acima do esperado para a fase (0.62 contra 0.31). Confira se a data de plantio informada está certa.",
     "Zona fraca em 27% do talhão (pixels bem abaixo da mediana do próprio talhão). Veja o mapa."
    ],
    "nivel": "atencao",
    "ultima_imagem": {
     "data": "2026-11-04",
-    "dias_atras": 43,
+    "dias_atras": 45,
     "ndvi": 0.625,
     "ndmi": 0.058,
     "pct_valido": 1.0
@@ -338,7 +357,7 @@
    "fase_informada": "vegetativo",
    "ndvi_esperado": 0.309,
    "desvio_vs_esperado": 0.315,
-   "ndvi_mediana_pares": 0.582,
+   "ndvi_mediana_pares": 0.687,
    "zona_fraca_pct": 26.8,
    "serie": [
     {
@@ -369,23 +388,22 @@
    "cultura": "soja",
    "plantio_informado": "2026-09-28",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI 0.49 abaixo da mediana dos talhões parecidos (0.62)."
+    "Sem sinal de problema nesta imagem."
    ],
-   "nivel": "atencao",
+   "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.489,
-    "ndmi": -0.049,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.83,
+    "ndmi": 0.384,
+    "pct_valido": 0.91
    },
-   "dap_na_imagem": 37,
-   "fase_informada": "vegetativo",
-   "ndvi_esperado": 0.603,
-   "desvio_vs_esperado": -0.114,
-   "ndvi_mediana_pares": 0.62,
-   "zona_fraca_pct": 6.6,
+   "dap_na_imagem": 77,
+   "fase_informada": "enchimento de grãos (R5)",
+   "ndvi_esperado": 0.857,
+   "desvio_vs_esperado": -0.027,
+   "ndvi_mediana_pares": 0.686,
+   "zona_fraca_pct": 7.2,
    "serie": [
     {
      "data": "2026-09-17",
@@ -406,6 +424,11 @@
      "data": "2026-11-04",
      "ndvi": 0.489,
      "ndmi": -0.049
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.83,
+     "ndmi": 0.384
     }
    ]
   },
@@ -415,22 +438,22 @@
    "cultura": "milho",
    "plantio_informado": "2026-07-20",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada."
+    "NDVI bem acima do esperado para a fase (0.78 contra 0.30). Confira se a data de plantio informada está certa."
    ],
    "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.721,
-    "ndmi": 0.152,
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.783,
+    "ndmi": 0.305,
     "pct_valido": 1.0
    },
-   "dap_na_imagem": 107,
-   "fase_informada": "enchimento de grãos",
-   "ndvi_esperado": 0.713,
-   "desvio_vs_esperado": 0.008,
+   "dap_na_imagem": 147,
+   "fase_informada": "maturação",
+   "ndvi_esperado": 0.3,
+   "desvio_vs_esperado": 0.483,
    "ndvi_mediana_pares": 0.466,
-   "zona_fraca_pct": 3.7,
+   "zona_fraca_pct": 1.1,
    "serie": [
     {
      "data": "2026-07-07",
@@ -486,6 +509,11 @@
      "data": "2026-11-04",
      "ndvi": 0.721,
      "ndmi": 0.152
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.783,
+     "ndmi": 0.305
     }
    ]
   },
@@ -495,24 +523,22 @@
    "cultura": "soja",
    "plantio_informado": "2026-10-12",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI bem acima do esperado para a fase (0.63 contra 0.40). Confira se a data de plantio informada está certa.",
-    "Zona fraca em 34% do talhão (pixels bem abaixo da mediana do próprio talhão). Veja o mapa."
+    "Sem sinal de problema nesta imagem."
    ],
-   "nivel": "atencao",
+   "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.625,
-    "ndmi": 0.067,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.687,
+    "ndmi": 0.23,
+    "pct_valido": 0.93
    },
-   "dap_na_imagem": 23,
-   "fase_informada": "vegetativo",
-   "ndvi_esperado": 0.397,
-   "desvio_vs_esperado": 0.228,
-   "ndvi_mediana_pares": 0.582,
-   "zona_fraca_pct": 34.1,
+   "dap_na_imagem": 63,
+   "fase_informada": "floração (R1-R2)",
+   "ndvi_esperado": 0.843,
+   "desvio_vs_esperado": -0.156,
+   "ndvi_mediana_pares": 0.684,
+   "zona_fraca_pct": 14.6,
    "serie": [
     {
      "data": "2026-09-17",
@@ -533,6 +559,11 @@
      "data": "2026-11-04",
      "ndvi": 0.625,
      "ndmi": 0.067
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.687,
+     "ndmi": 0.23
     }
    ]
   },
@@ -542,14 +573,14 @@
    "cultura": "milho",
    "plantio_informado": "2026-07-12",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
+    "Última imagem útil há 45 dias (nuvens). Leitura desatualizada.",
     "Vigor abaixo do esperado para enchimento de grãos nas duas últimas imagens (NDVI 0.47 contra 0.61 esperado).",
-    "NDVI 0.47 abaixo da mediana dos talhões parecidos (0.61)."
+    "NDVI 0.47 abaixo da mediana dos talhões parecidos (0.78)."
    ],
    "nivel": "atencao",
    "ultima_imagem": {
     "data": "2026-11-04",
-    "dias_atras": 43,
+    "dias_atras": 45,
     "ndvi": 0.466,
     "ndmi": -0.072,
     "pct_valido": 1.0
@@ -558,7 +589,7 @@
    "fase_informada": "enchimento de grãos",
    "ndvi_esperado": 0.613,
    "desvio_vs_esperado": -0.146,
-   "ndvi_mediana_pares": 0.606,
+   "ndvi_mediana_pares": 0.783,
    "zona_fraca_pct": 5.0,
    "serie": [
     {
@@ -629,23 +660,22 @@
    "cultura": "soja",
    "plantio_informado": "2026-10-05",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI 0.38 abaixo da mediana dos talhões parecidos (0.62)."
+    "Zona fraca em 16% do talhão (pixels bem abaixo da mediana do próprio talhão). Veja o mapa."
    ],
    "nivel": "atencao",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.383,
-    "ndmi": -0.143,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.894,
+    "ndmi": 0.44,
+    "pct_valido": 0.76
    },
-   "dap_na_imagem": 30,
-   "fase_informada": "vegetativo",
-   "ndvi_esperado": 0.5,
-   "desvio_vs_esperado": -0.117,
-   "ndvi_mediana_pares": 0.62,
-   "zona_fraca_pct": 1.0,
+   "dap_na_imagem": 70,
+   "fase_informada": "floração (R1-R2)",
+   "ndvi_esperado": 0.85,
+   "desvio_vs_esperado": 0.044,
+   "ndvi_mediana_pares": 0.686,
+   "zona_fraca_pct": 15.5,
    "serie": [
     {
      "data": "2026-09-17",
@@ -666,6 +696,11 @@
      "data": "2026-11-04",
      "ndvi": 0.383,
      "ndmi": -0.143
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.894,
+     "ndmi": 0.44
     }
    ]
   },
@@ -675,23 +710,22 @@
    "cultura": "milho",
    "plantio_informado": "2026-10-02",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI bem acima do esperado para a fase (0.70 contra 0.55). Confira se a data de plantio informada está certa."
+    "Sem sinal de problema nesta imagem."
    ],
    "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.699,
-    "ndmi": 0.176,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.7,
+    "ndmi": 0.239,
+    "pct_valido": 0.8
    },
-   "dap_na_imagem": 33,
-   "fase_informada": "vegetativo",
-   "ndvi_esperado": 0.545,
-   "desvio_vs_esperado": 0.154,
+   "dap_na_imagem": 73,
+   "fase_informada": "pendoamento e espigamento",
+   "ndvi_esperado": 0.869,
+   "desvio_vs_esperado": -0.17,
    "ndvi_mediana_pares": 0.676,
-   "zona_fraca_pct": 6.2,
+   "zona_fraca_pct": 4.7,
    "serie": [
     {
      "data": "2026-09-17",
@@ -712,6 +746,11 @@
      "data": "2026-11-04",
      "ndvi": 0.699,
      "ndmi": 0.176
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.7,
+     "ndmi": 0.239
     }
    ]
   },
@@ -721,24 +760,22 @@
    "cultura": "soja",
    "plantio_informado": "2026-10-18",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI bem acima do esperado para a fase (0.62 contra 0.31). Confira se a data de plantio informada está certa.",
-    "Zona fraca em 16% do talhão (pixels bem abaixo da mediana do próprio talhão). Veja o mapa."
+    "Sem sinal de problema nesta imagem."
    ],
-   "nivel": "atencao",
+   "nivel": "ok",
    "ultima_imagem": {
-    "data": "2026-11-04",
-    "dias_atras": 43,
-    "ndvi": 0.617,
-    "ndmi": 0.04,
-    "pct_valido": 1.0
+    "data": "2026-12-14",
+    "dias_atras": 5,
+    "ndvi": 0.715,
+    "ndmi": 0.219,
+    "pct_valido": 0.95
    },
-   "dap_na_imagem": 17,
-   "fase_informada": "vegetativo",
-   "ndvi_esperado": 0.309,
-   "desvio_vs_esperado": 0.308,
-   "ndvi_mediana_pares": 0.582,
-   "zona_fraca_pct": 15.7,
+   "dap_na_imagem": 57,
+   "fase_informada": "floração (R1-R2)",
+   "ndvi_esperado": 0.816,
+   "desvio_vs_esperado": -0.101,
+   "ndvi_mediana_pares": 0.684,
+   "zona_fraca_pct": 0.7,
    "serie": [
     {
      "data": "2026-09-17",
@@ -759,6 +796,11 @@
      "data": "2026-11-04",
      "ndvi": 0.617,
      "ndmi": 0.04
+    },
+    {
+     "data": "2026-12-14",
+     "ndvi": 0.715,
+     "ndmi": 0.219
     }
    ]
   },
@@ -768,14 +810,14 @@
    "cultura": "soja",
    "plantio_informado": "2026-09-28",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
+    "Última imagem útil há 45 dias (nuvens). Leitura desatualizada.",
     "Vigor abaixo do esperado para vegetativo nas duas últimas imagens (NDVI 0.28 contra 0.60 esperado).",
-    "NDVI 0.28 abaixo da mediana dos talhões parecidos (0.62)."
+    "NDVI 0.28 abaixo da mediana dos talhões parecidos (0.70)."
    ],
    "nivel": "atencao",
    "ultima_imagem": {
     "data": "2026-11-04",
-    "dias_atras": 43,
+    "dias_atras": 45,
     "ndvi": 0.281,
     "ndmi": -0.23,
     "pct_valido": 1.0
@@ -784,7 +826,7 @@
    "fase_informada": "vegetativo",
    "ndvi_esperado": 0.603,
    "desvio_vs_esperado": -0.322,
-   "ndvi_mediana_pares": 0.62,
+   "ndvi_mediana_pares": 0.701,
    "zona_fraca_pct": 0.1,
    "serie": [
     {
@@ -820,14 +862,14 @@
    "cultura": "milho",
    "plantio_informado": "2026-07-20",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
+    "Última imagem útil há 45 dias (nuvens). Leitura desatualizada.",
     "Vigor abaixo do esperado para enchimento de grãos nas duas últimas imagens (NDVI 0.28 contra 0.71 esperado).",
-    "NDVI 0.28 abaixo da mediana dos talhões parecidos (0.61)."
+    "NDVI 0.28 abaixo da mediana dos talhões parecidos (0.78)."
    ],
    "nivel": "atencao",
    "ultima_imagem": {
     "data": "2026-11-04",
-    "dias_atras": 43,
+    "dias_atras": 45,
     "ndvi": 0.284,
     "ndmi": -0.178,
     "pct_valido": 1.0
@@ -836,7 +878,7 @@
    "fase_informada": "enchimento de grãos",
    "ndvi_esperado": 0.713,
    "desvio_vs_esperado": -0.428,
-   "ndvi_mediana_pares": 0.606,
+   "ndvi_mediana_pares": 0.783,
    "zona_fraca_pct": 0.0,
    "serie": [
     {
@@ -907,13 +949,13 @@
    "cultura": "soja",
    "plantio_informado": "2026-10-12",
    "alertas": [
-    "Última imagem útil há 43 dias (nuvens). Leitura desatualizada.",
-    "NDVI 0.28 abaixo da mediana dos talhões parecidos (0.62)."
+    "Última imagem útil há 45 dias (nuvens). Leitura desatualizada.",
+    "NDVI 0.28 abaixo da mediana dos talhões parecidos (0.69)."
    ],
    "nivel": "atencao",
    "ultima_imagem": {
     "data": "2026-11-04",
-    "dias_atras": 43,
+    "dias_atras": 45,
     "ndvi": 0.278,
     "ndmi": -0.173,
     "pct_valido": 1.0
@@ -922,7 +964,7 @@
    "fase_informada": "vegetativo",
    "ndvi_esperado": 0.397,
    "desvio_vs_esperado": -0.12,
-   "ndvi_mediana_pares": 0.617,
+   "ndvi_mediana_pares": 0.687,
    "zona_fraca_pct": 0.7,
    "serie": [
     {
