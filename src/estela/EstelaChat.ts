@@ -74,6 +74,8 @@ const WEATHER_Q = /clima|previsao do tempo|previsao de chuva|\btempo (agora|hoje
 const NOT_WEATHER = /produtiv|colheit|colher|safra|preco|yield|harvest|price|rendimiento|cosecha|ertrag|ernte|rendement|recolte/;
 /** Pergunta sobre a hora de pulverizar (janela de aplicação). */
 const SPRAY_Q = /(posso|pode|da pra|da para|hora de|horario de|janela de|quando|melhor hora para|bom para) (pulveriz|aplicar|passar veneno|passar defensivo)|janela de (pulverizacao|aplicacao)|can i spray|spray window|when (can i|to) spray|puedo (pulverizar|fumigar|aplicar)|ventana de aplicacion|kann ich spritzen|puis-je (pulveriser|traiter)/;
+/** Pedidos de explicação, comparação ou opinião: precisam da IA, não de uma regra por palavra-chave. */
+const OPEN_Q = /explic|o que (e|sao)\b|what (is|are)\b|por ?que\b|\bwhy\b|como funciona|how (does|do)\b|vale a pena|worth it|diferenca|difference|compar|que es\b|pourquoi|warum|为什么/;
 
 /** Endereço da voz natural: a rota /tts do mesmo servidor da Estrela (definido no painel de administração ou em VITE_ESTELA_URL). */
 function voiceUrl(): string | null {
@@ -605,6 +607,9 @@ export class EstelaChat {
       }
       // 2) Registro no diário
       if (this.parseDiary(text)) return;
+      // 2b) Pergunta de explicação ou opinião ("explique", "o que é", "por que", "vale a pena"): vai para a IA, que lê a pergunta inteira;
+      // sem ela, as regras abaixo (que olham só palavras soltas como "plantio") respondem do jeito que sabem
+      if (OPEN_Q.test(n) && estelaBaseUrl() && !SPRAY_Q.test(n)) return this.askExternal(text);
       // 3a) Clima e previsão do tempo (antes do risco de plantio, a menos que a pergunta seja sobre plantar)
       if (SPRAY_Q.test(n)) return this.weatherInfo(true);
       if (WEATHER_Q.test(n) && !NOT_WEATHER.test(n) && !/plant|semea|sembr|\bsow/.test(n)) return this.weatherInfo(false);
@@ -874,16 +879,21 @@ export class EstelaChat {
     const timer = setTimeout(() => ctrl.abort(), 45000);
     try {
       const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, context: ctx }), signal: ctrl.signal });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.ok) {
+        let motivo = '';
+        try { motivo = String(((await res.json()) as { error?: string }).error || ''); } catch { /* sem corpo */ }
+        throw new Error(motivo || 'HTTP ' + res.status);
+      }
       const j = await res.json();
       const ans = String(j.answer || '').trim();
       if (!ans) throw new Error('empty');
       this.drop(wait);
       const out = formatAnswer(ans);
       this.say(out.html + `<span class="estela-src">${esc(et('extNotice'))}</span>`, undefined, out.speech);
-    } catch {
+    } catch (e) {
       this.drop(wait);
-      this.say(esc(et('extFail')));
+      // chave recusada, sem crédito ou IA não configurada no servidor: o produtor não resolve, o administrador sim
+      this.say(esc(et(/authentication|permission|billing|credit|nao_configurado|invalid_request|not_found/.test(String((e as Error)?.message)) ? 'extFailAdmin' : 'extFail')));
     } finally {
       clearTimeout(timer);
     }

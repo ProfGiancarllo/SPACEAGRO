@@ -22,7 +22,7 @@ const pt: D = {
   nasaInfo: 'Uso chuva, temperatura e sol da NASA POWER pra calcular o risco de plantio, os alertas da lavoura e a previsão de produtividade.',
   rotationOpen: 'Abrindo o planejador de rotação.', 
   fallbackLocal: 'Isso eu ainda não sei responder. Pergunte do plantio, dos talhões, do clima, ou anote algo no diário.',
-  extNotice: 'Pergunta enviada à IA, sem seu nome ou contato.', extFail: 'O serviço de IA não respondeu agora. Tente de novo.',
+  extNotice: 'Pergunta enviada à IA, sem seu nome ou contato.', extFail: 'O serviço de IA não respondeu agora. Tente de novo.', extFailAdmin: 'A IA da Estrela está sem acesso no servidor (chave ou crédito). O administrador precisa conferir em Administração > Testar.',
   diary_plantio: 'plantio', diary_adubacao: 'adubação', diary_aplicacao: 'aplicação de defensivo', diary_irrigacao: 'irrigação', diary_chuva: 'chuva medida', diary_monitoramento: 'monitoramento', diary_colheita: 'colheita', diary_observacao: 'observação',
   wx_clear: 'céu limpo', wx_partly: 'parcialmente nublado', wx_cloudy: 'nublado', wx_rain: 'chuva', wx_storm: 'tempestade',
 };
@@ -47,7 +47,7 @@ const en: D = {
   nasaInfo: 'NASA POWER data (rain, temperature and solar radiation) feed the planting risk, the crop alerts and the yield forecast. Screens show the "NASA POWER data" badge where they are used.',
   rotationOpen: 'Opening the rotation planner.',
   fallbackLocal: "I can't answer that on my own yet. For open conversations, the administrator must turn on Estrela's AI service. Meanwhile try: planting risk, field status, weather or a diary entry.",
-  extNotice: 'Open questions are sent to the AI service, without your name or contact.', extFail: 'The AI service did not answer. Try again.',
+  extNotice: 'Open questions are sent to the AI service, without your name or contact.', extFail: 'The AI service did not answer. Try again.', extFailAdmin: "Estrela's AI has no access on the server (key or credit). The administrator needs to check Administration > Test.",
   diary_plantio: 'planting', diary_adubacao: 'fertilizing', diary_aplicacao: 'pesticide application', diary_irrigacao: 'irrigation', diary_chuva: 'measured rain', diary_monitoramento: 'scouting', diary_colheita: 'harvest', diary_observacao: 'note',
   wx_clear: 'clear sky', wx_partly: 'partly cloudy', wx_cloudy: 'cloudy', wx_rain: 'rain', wx_storm: 'thunderstorm',
 };
@@ -72,7 +72,7 @@ const es: D = {
   nasaInfo: 'Los datos de NASA POWER (lluvia, temperatura y radiación solar) entran en el riesgo de siembra, las alertas del cultivo y el pronóstico de rendimiento. Las pantallas muestran la etiqueta "Datos de NASA POWER" donde se usan.',
   rotationOpen: 'Abriendo el planificador de rotación.',
   fallbackLocal: 'Aún no sé responder eso sola. Para conversaciones abiertas, el administrador debe activar el servicio de IA de Estrela. Mientras tanto prueba: riesgo de siembra, estado de los lotes, clima o un registro en el diario.',
-  extNotice: 'Las preguntas abiertas se envían al servicio de IA, sin tu nombre ni contacto.', extFail: 'El servicio de IA no respondió. Inténtalo de nuevo.',
+  extNotice: 'Las preguntas abiertas se envían al servicio de IA, sin tu nombre ni contacto.', extFail: 'El servicio de IA no respondió. Inténtalo de nuevo.', extFailAdmin: 'La IA de Estrela no tiene acceso en el servidor (clave o crédito). El administrador debe revisar Administración > Probar.',
   diary_plantio: 'siembra', diary_adubacao: 'fertilización', diary_aplicacao: 'aplicación de defensivo', diary_irrigacao: 'riego', diary_chuva: 'lluvia medida', diary_monitoramento: 'monitoreo', diary_colheita: 'cosecha', diary_observacao: 'observación',
   wx_clear: 'cielo despejado', wx_partly: 'parcialmente nublado', wx_cloudy: 'nublado', wx_rain: 'lluvia', wx_storm: 'tormenta',
 };
@@ -97,7 +97,7 @@ const de: D = {
   nasaInfo: 'NASA-POWER-Daten (Regen, Temperatur, Sonneneinstrahlung) fließen in Aussaatrisiko, Bestandswarnungen und Ertragsprognose ein. Die Anzeige "NASA-POWER-Daten" erscheint, wo sie genutzt werden.',
   rotationOpen: 'Öffne den Fruchtfolge-Planer.',
   fallbackLocal: 'Das kann ich allein noch nicht beantworten. Für offene Gespräche muss der Administrator den KI-Dienst von Estrela einschalten. Probieren Sie bis dahin: Aussaatrisiko, Feldstatus, Wetter oder einen Tagebucheintrag.',
-  extNotice: 'Offene Fragen gehen an den KI-Dienst, ohne Ihren Namen oder Kontakt.', extFail: 'Der KI-Dienst hat nicht geantwortet. Bitte erneut versuchen.',
+  extNotice: 'Offene Fragen gehen an den KI-Dienst, ohne Ihren Namen oder Kontakt.', extFail: 'Der KI-Dienst hat nicht geantwortet. Bitte erneut versuchen.', extFailAdmin: 'Die KI von Estrela hat auf dem Server keinen Zugang (Schlüssel oder Guthaben). Der Administrator muss unter Verwaltung > Test prüfen.',
   diary_plantio: 'Aussaat', diary_adubacao: 'Düngung', diary_aplicacao: 'Pflanzenschutz', diary_irrigacao: 'Bewässerung', diary_chuva: 'gemessener Regen', diary_monitoramento: 'Kontrolle', diary_colheita: 'Ernte', diary_observacao: 'Notiz',
   wx_clear: 'klarer Himmel', wx_partly: 'teilweise bewölkt', wx_cloudy: 'bewölkt', wx_rain: 'Regen', wx_storm: 'Gewitter',
 };
@@ -122,7 +122,7 @@ const fr: D = {
   nasaInfo: "Les données NASA POWER (pluie, température, rayonnement solaire) entrent dans le risque de semis, les alertes de culture et la prévision de rendement. Les écrans affichent l'étiquette « Données NASA POWER » là où elles servent.",
   rotationOpen: 'Ouverture du planificateur de rotation.',
   fallbackLocal: "Je ne sais pas encore répondre seule. Pour les conversations ouvertes, l'administrateur doit activer le service d'IA d'Estrela. En attendant, essayez : risque de semis, état des parcelles, météo ou un enregistrement.",
-  extNotice: "Les questions ouvertes sont envoyées au service d'IA, sans votre nom ni contact.", extFail: "Le service d'IA n'a pas répondu. Réessayez.",
+  extNotice: "Les questions ouvertes sont envoyées au service d'IA, sans votre nom ni contact.", extFail: "Le service d'IA n'a pas répondu. Réessayez.", extFailAdmin: "L'IA d'Estrela n'a pas accès sur le serveur (clé ou crédit). L'administrateur doit vérifier Administration > Tester.",
   diary_plantio: 'semis', diary_adubacao: 'fertilisation', diary_aplicacao: 'traitement', diary_irrigacao: 'irrigation', diary_chuva: 'pluie mesurée', diary_monitoramento: 'suivi', diary_colheita: 'récolte', diary_observacao: 'observation',
   wx_clear: 'ciel dégagé', wx_partly: 'partiellement nuageux', wx_cloudy: 'nuageux', wx_rain: 'pluie', wx_storm: 'orage',
 };

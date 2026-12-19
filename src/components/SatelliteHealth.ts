@@ -1,3 +1,4 @@
+import { getCurrentLanguage } from '../i18n/index';
 import type { Feature, FeatureCollection } from 'geojson';
 import maplibregl, { GeoJSONSource, Map as MLMap, Marker } from 'maplibre-gl';
 import { FarmData } from '../types';
@@ -128,7 +129,7 @@ export class SatelliteHealth {
     if (r.fase_informada) rows.push([st('fase'), r.fase_informada]);
     const tr = rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
     this.modal.innerHTML = `<div class="mkp-card fire-card"><div class="mkp-head sat-head ${r.nivel}"><div><h2>${esc(name)}</h2><p>${esc(st('title'))} · ${esc(this.levelName(r.nivel))}</p></div><button type="button" class="mkp-x" data-sa="close" aria-label="${esc(st('close'))}">×</button></div><div class="mkp-body">
-      <ul>${r.alertas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+      <ul>${(getCurrentLanguage() === 'pt' ? r.alertas : [this.levelName(r.nivel)]).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
       <table class="fire-tbl">${tr}<tr id="sat-nasa-row"><th>${esc(st('rain'))}</th><td>…</td></tr></table>
       <h3>${esc(st('whatT'))}</h3><p>${esc(st('what'))}</p>
       <p class="fire-src">${esc(st('src', { g: this.data?.gerado_em ?? '' }))} ${esc(st('srcNasa'))}</p></div></div>`;

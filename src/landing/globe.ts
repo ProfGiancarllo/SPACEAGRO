@@ -166,7 +166,9 @@ export function mountGlobe(container: HTMLElement, opt: GlobeOptions): GlobeHand
   io.observe(container);
 
   // ---------- peças visuais do tour ----------
+  let destroyed = false; // chamadas atrasadas (voo, busca de focos) não podem mexer num mapa que já foi removido
   const setActive = (id: string) => {
+    if (destroyed || !map.getLayer('field-active-fill')) return;
     map.setFilter('field-active-fill', ['==', ['get', 'id'], id]);
     map.setFilter('field-active-line', ['==', ['get', 'id'], id]);
   };
@@ -346,6 +348,7 @@ export function mountGlobe(container: HTMLElement, opt: GlobeOptions): GlobeHand
   map.on('load', async () => {
     try {
       const snap = (await (await fetch(FIRES_URL)).json()) as FireSnapshot;
+      if (destroyed) return;
       map.addSource('fires', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: snap.focos.map(([lng, lat, frp]) => ({ type: 'Feature', properties: { frp }, geometry: { type: 'Point', coordinates: [lng, lat] } })) },
@@ -385,7 +388,7 @@ export function mountGlobe(container: HTMLElement, opt: GlobeOptions): GlobeHand
       opt.onFires?.({ total: 0, primeiraDeteccao: '', ultimaDeteccao: '', focos: [] });
     }
     // Voo automático até a fazenda, se o visitante ainda não mexeu no globo
-    if (!reduce) window.setTimeout(() => { if (!interacted && view === 'planet' && visible) flyToFarm(); }, 9000);
+    if (!reduce) window.setTimeout(() => { if (!destroyed && !interacted && view === 'planet' && visible) flyToFarm(); }, 9000);
   });
 
   return {
@@ -394,6 +397,7 @@ export function mountGlobe(container: HTMLElement, opt: GlobeOptions): GlobeHand
     togglePause() { if (view === 'tour') pauseTour(); else resumeTour(); },
     replay() { startTour(); },
     destroy() {
+      destroyed = true;
       clearTour();
       cancelAnimationFrame(raf);
       clearTimeout(resumeTimer);

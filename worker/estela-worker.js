@@ -281,7 +281,7 @@ async function ask(req, env, cors, key) {
   const cfg = await readConfig(env);
   if (!cfg.anthropicKey) return json({ answer: '', error: 'claude_nao_configurado' }, cors, 503);
   const out = await callClaude(cfg, `Dados da fazenda: ${ctx}\n\nPergunta: ${question}`, await precosMercado(env));
-  if (!out.ok) return json({ answer: '' }, cors, 502);
+  if (!out.ok) return json({ answer: '', error: out.error || 'erro_api', status: out.status || 0, detail: out.detail || '' }, cors, 502);
   return json({ answer: out.text }, cors);
 }
 
@@ -363,32 +363,31 @@ async function precosMercado(env) {
   return texto;
 }
 
-/** Uma chamada à API de Mensagens do Claude. Respostas curtas de chat: esforço baixo. */
-async function callClaude(cfg, userText, extraSystem = '') {
-  const fallbackOk = cfg.model !== 'claude-haiku-5-5'; // o Haiku 5.5 não tem fallback no servidor
+/** Uma tentativa na API de Mensagens do Claude. `completo` liga os recursos opcionais (esforço baixo e modelo de reserva do servidor). */
+async function claudeOnce(cfg, model, userText, extraSystem, completo) {
   const headers = { 'content-type': 'application/json', 'x-api-key': cfg.anthropicKey, 'anthropic-version': '2023-06-01' };
-  if (fallbackOk) headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
   const payload = {
-    model: cfg.model,
-    max_tokens: 16000,
+    model,
+    max_tokens: completo ? 16000 : 2000,
     system: extraSystem ? SYSTEM + '\n\n' + extraSystem : SYSTEM,
-    output_config: { effort: 'low' },
     messages: [{ role: 'user', content: userText }],
   };
-  // Se o modelo recusar por política, a própria API refaz a pergunta num modelo de reserva
-  if (fallbackOk) payload.fallbacks = 'default';
+  if (completo) {
+    payload.output_config = { effort: 'low' };
+    if (model !== 'claude-haiku-5-5') { headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; payload.fallbacks = 'default'; }
+  }
   const started = Date.now();
   let r;
   try {
     r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers, body: JSON.stringify(payload) });
   } catch {
-    return { ok: false, status: 0, error: 'sem_conexao' };
+    return { ok: false, status: 0, error: 'sem_conexao', model };
   }
   const ms = Date.now() - started;
   if (!r.ok) {
-    let type = '';
-    try { type = (await r.json())?.error?.type || ''; } catch { /* ignora */ }
-    return { ok: false, status: r.status, error: type || 'erro_api', ms };
+    let type = '', detail = '';
+    try { const e = (await r.json())?.error; type = e?.type || ''; detail = String(e?.message || '').slice(0, 200); } catch { /* ignora */ }
+    return { ok: false, status: r.status, error: type || 'erro_api', detail, ms, model };
   }
   const j = await r.json();
   if (j.stop_reason === 'refusal') {
@@ -396,6 +395,24 @@ async function callClaude(cfg, userText, extraSystem = '') {
   }
   const text = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('').trim();
   return { ok: !!text, ms, model: j.model, text, error: text ? '' : 'resposta_vazia' };
+}
+
+/** Pergunta ao Claude. Se a API recusar o formato ou o modelo, tenta o formato simples e depois os outros modelos;
+ *  chave inválida, falta de crédito ou limite de uso não se resolvem trocando de modelo, então param na hora. */
+async function callClaude(cfg, userText, extraSystem = '') {
+  const modelos = [cfg.model, ...MODELS.filter((m) => m !== cfg.model)];
+  let ultimo = { ok: false, status: 0, error: 'erro_api' };
+  for (const model of modelos) {
+    for (const completo of [true, false]) {
+      const out = await claudeOnce(cfg, model, userText, extraSystem, completo);
+      if (out.ok) return out;
+      ultimo = out;
+      if ([401, 403, 429].includes(out.status) || /credit|balance|billing/i.test(out.detail || '')) return out;
+      if (out.status === 400 && completo) continue; // formato recusado: tenta o simples no mesmo modelo
+      break; // modelo indisponível ou sobrecarregado: próximo modelo
+    }
+  }
+  return ultimo;
 }
 
 // ---------------- Voz natural: ElevenLabs (principal) e OpenAI (reserva)
@@ -511,7 +528,7 @@ async function admin(path, req, env, cors, key) {
     if (!cfg.anthropicKey) return json({ ok: false, error: 'claude_nao_configurado' }, cors);
     const q = String(body.question || 'Diga em uma frase quem você é.').slice(0, 300);
     const out = await callClaude(cfg, q);
-    return json({ ok: out.ok, ms: out.ms, model: out.model || cfg.model, answer: out.text || '', error: out.error || '', status: out.status || 200 }, cors);
+    return json({ ok: out.ok, ms: out.ms, model: out.model || cfg.model, answer: out.text || '', error: out.error || '', detail: out.detail || '', status: out.status || 200 }, cors);
   }
 
   // /admin/config

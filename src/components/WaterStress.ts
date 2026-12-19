@@ -135,7 +135,7 @@ export class WaterStress {
     const rainRow = u ? `<tr id="water-rain-row"><th>${esc(wt('rainAfter'))}</th><td>${esc(wt('rainLoading'))}</td></tr>` : '';
     this.modal.innerHTML = `<div class="mkp-card fire-card"><div class="mkp-head sat-head ${r.nivel}"><div><h2>${esc(name)}</h2><p>${esc(wt('title'))} · ${esc(this.levelName(r.nivel))}</p></div><button type="button" class="mkp-x" data-sa="close" aria-label="${esc(wt('close'))}">×</button></div><div class="mkp-body">
       ${banner}<div id="water-rain-warn"></div>
-      <ul>${r.alertas.map((a) => `<li>${esc(u ? a.replace(/há \d+ dia\(s\)/, `há ${daysSince(u.data)} dia(s)`) : a)}</li>`).join('')}</ul>
+      <ul>${(getCurrentLanguage() === 'pt' ? r.alertas.map((a) => (u ? a.replace(/há \d+ dia\(s\)/, `há ${daysSince(u.data)} dia(s)`) : a)) : [this.levelName(r.nivel)]).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
       <table class="fire-tbl">${tr}${rainRow}</table>
       <h3>${esc(wt('whatT'))}</h3><p>${esc(wt('what'))}</p>
       <p class="fire-src">${esc(wt('src', { g: this.data?.gerado_em ?? '' }))}</p></div></div>`;
